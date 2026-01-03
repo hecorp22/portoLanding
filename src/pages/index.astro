@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porto Blanco | Landing</title>
+  </head>
 
-<Layout>
-	<Welcome />
-</Layout>
+  <body class="bg-neutral-950 text-white min-h-screen flex items-center justify-center">
+    <div class="text-center px-6">
+      <h1 class="text-5xl font-bold mb-4">Porto Blanco</h1>
+      <p class="text-gray-400">Astro + Tailwind listo ✅</p>
+
+      <div class="mt-8 flex gap-4 justify-center">
+        <a class="bg-white text-black px-6 py-3 rounded-md font-semibold" href="#catalogo">
+          Ver catálogo
+        </a>
+        <a class="border border-white px-6 py-3 rounded-md" href="https://wa.me/52XXXXXXXXXX">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
+
