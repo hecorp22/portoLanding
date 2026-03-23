@@ -1,26 +1,29 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NavBar from "../components/NavBar.astro";
+import HeroCarousel from "../components/HeroSlider.astro";
+import Footer from "../components/Footer.astro";
+import MiniCarrusel from "../components/MiniCarrusel.astro";
+import MosaicRotating from "../components/Mosaico.astro";
+import MosaicGrid4 from "../components/MosaicoGrid.astro";
+import SloganSlider from "../components/SloganSlider.astro";
+
+import { portoBlanco } from "../config/brands/porto-blanco";
+const cfg = portoBlanco;
+
+
 ---
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Porto Blanco | Landing</title>
-  </head>
 
-  <body class="bg-neutral-950 text-white min-h-screen flex items-center justify-center">
-    <div class="text-center px-6">
-      <h1 class="text-5xl font-bold mb-4">Porto Blanco</h1>
-      <p class="text-gray-400">Astro + Tailwind listo ✅</p>
+<BaseLayout title="Porto Blanco Córdoba Veracruz">
+  <NavBar />
+  <HeroCarousel {...cfg.hero} />
+  <MiniCarrusel {...cfg.carousels.damas} />
+  <MiniCarrusel {...cfg.carousels.caballeros} />
+  <MosaicGrid4 {...cfg.mosaics.grid4} />
+  <MosaicRotating {...cfg.mosaics.rotating} />
+  <MiniCarrusel {...cfg.carousels.accesorios} />
+  <SloganSlider {...portoBlanco.slogans.coverflow} />
+  <MiniCarrusel {...cfg.carousels.conjuntos} />
 
-      <div class="mt-8 flex gap-4 justify-center">
-        <a class="bg-white text-black px-6 py-3 rounded-md font-semibold" href="#catalogo">
-          Ver catálogo
-        </a>
-        <a class="border border-white px-6 py-3 rounded-md" href="https://wa.me/52XXXXXXXXXX">
-          WhatsApp
-        </a>
-      </div>
-    </div>
-  </body>
-</html>
-
+  <Footer {...cfg.footer} />
+</BaseLayout>

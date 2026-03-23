@@ -1,0 +1,89 @@
+---
+const {
+  subtitle = "MANIFIESTO",
+  title = "Enamórate de tu outfit",
+  interval = 4200,
+  items = [],
+} = Astro.props;
+
+if (!items?.length) throw new Error("SloganSlider: items requerido");
+---
+
+<section class="border-t border-white/10">
+  <!-- CSS oficial Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 text-center">
+    <div class="mb-10">
+      <div class="text-[11px] uppercase tracking-[0.35em] text-white/60">{subtitle}</div>
+      <h3 class="mt-4 text-2xl md:text-4xl font-semibold tracking-tight text-white">{title}</h3>
+    </div>
+
+    <div class="relative">
+      <!-- fade edges -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-20 bg-gradient-to-r from-black to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-20 bg-gradient-to-l from-black to-transparent z-10"></div>
+
+      <div class="pb-swiper swiper" data-interval={interval}>
+        <div class="swiper-wrapper">
+          {items.map((it) => (
+            <div class="swiper-slide">
+              <div class="pb-card">
+                <p class="pb-quote">“{it.text}”</p>
+                <div class="pb-tag">{it.title}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swiper ESM -->
+  <script type="module">
+    import Swiper from "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs";
+    import { EffectCoverflow, Pagination, Autoplay, FreeMode } from "https://cdn.jsdelivr.net/npm/swiper@11/modules/index.mjs";
+
+    window.__PB_SWIPER__ = { Swiper };
+    window.__PB_SWIPER_MODULES__ = { EffectCoverflow, Pagination, Autoplay, FreeMode };
+  </script>
+
+  <script src="/js/slogan-coverflow.js" defer></script>
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => window.__PB_BOOT_SLOGAN__?.());
+    document.addEventListener("astro:page-load", () => window.__PB_BOOT_SLOGAN__?.());
+  </script>
+
+  <style>
+    .pb-swiper { padding: 28px 0 44px; }
+    .pb-swiper .swiper-wrapper { align-items: center; }
+    .pb-swiper .swiper-slide { width: min(710px, 120vw); transform-style: preserve-3d; }
+
+    .pb-card {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 44px 48px;
+    }
+    .pb-quote {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.75;
+      color: rgba(255,255,255,.82);
+    }
+    .pb-tag {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.60);
+    }
+
+    .pb-swiper .swiper-slide-shadow-left,
+    .pb-swiper .swiper-slide-shadow-right { opacity: .18; }
+
+    .pb-swiper .swiper-pagination-bullet { background: rgba(255,255,255,.28); opacity: 1; }
+    .pb-swiper .swiper-pagination-bullet-active { background: rgba(255,255,255,.72); }
+  </style>
+</section>

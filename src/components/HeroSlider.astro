@@ -1,0 +1,50 @@
+---
+const {
+  id = "hero",
+  slides = [],
+  interval = 6000,
+  title = "Estilos Que Resaltan",
+  subtitle = "",
+} = Astro.props;
+
+if (!slides.length) throw new Error("HeroSlider: slides requerido");
+---
+
+<section
+  id={id}
+  data-hero-carousel
+  data-interval={interval}
+  class="w-full overflow-hidden"
+>
+  <div class="relative w-full h-[70vh] md:h-[82vh]">
+    <div
+      data-track
+      class="absolute inset-0 flex h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(.22,.8,.22,1)] will-change-transform"
+    >
+      {slides.map((src, i) => (
+        <div class="shrink-0 basis-full h-full" data-slide>
+          <img
+            src={src}
+            alt={`Hero slide ${i + 1}`}
+            class="w-full h-full object-cover block"
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 pointer-events-none z-[2]
+                bg-[linear-gradient(to_bottom,rgba(0,0,0,.55),rgba(0,0,0,.25),rgba(0,0,0,.70))]"></div>
+
+    <!-- Texto -->
+    <div class="absolute inset-0 z-[3] flex items-center justify-center text-center px-6 text-white">
+      <div class="max-w-4xl">
+        <h1 class="text-[clamp(32px,5vw,64px)] font-semibold m-0">{title}</h1>
+        {subtitle && <p class="mt-4 text-[18px] text-white/85 m-0">{subtitle}</p>}
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/hero-carrusel.js" defer></script>
+</section>

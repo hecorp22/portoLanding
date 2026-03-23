@@ -1,0 +1,79 @@
+---
+const {
+  id,
+  title,
+  subtitle = "Colección",
+  images = [],
+  gap = 16,
+  autoplay = 0,
+} = Astro.props;
+
+if (!id) throw new Error("MiniCarrusel: prop 'id' es requerido");
+if (!title) throw new Error("MiniCarrusel: prop 'title' es requerido");
+if (!images.length) throw new Error(`MiniCarrusel(${id}): 'images' vacío`);
+---
+
+<section
+  id={id}
+  data-mini-carousel
+  data-gap={gap}
+  data-autoplay={autoplay}
+  class="max-w-7xl mx-auto px-5 py-12 md:py-16 border-t border-white/10"
+>
+  <div class="flex items-end justify-between gap-4 mb-5">
+    <div>
+      <div class="text-[11px] uppercase tracking-[0.30em] text-white/60">{subtitle}</div>
+      <h2 class="mt-2 text-white uppercase tracking-[0.18em] text-sm md:text-base">
+        {title}
+      </h2>
+    </div>
+
+    <div class="flex gap-2">
+      <button
+        type="button"
+        data-btn="prev"
+        class="h-9 w-9 bg-white/[0.04] border border-white/15 text-white
+               hover:border-white/30 active:translate-y-[1px]"
+        aria-label="Anterior"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        data-btn="next"
+        class="h-9 w-9 bg-white/[0.04] border border-white/15 text-white
+               hover:border-white/30 active:translate-y-[1px]"
+        aria-label="Siguiente"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <div class="overflow-hidden">
+    <div
+      data-track
+      class="flex gap-4 transition-transform duration-700 ease-[cubic-bezier(.22,.8,.22,1)] will-change-transform"
+    >
+      {images.map((src, i) => (
+        <a
+          href="#"
+          data-card
+          class="shrink-0 w-[220px] h-[310px] md:w-[280px] md:h-[380px]
+                 overflow-hidden border border-white/10 bg-white/[0.03]
+                 hover:border-white/20"
+          aria-label={`${title} ${i + 1}`}
+        >
+          <img
+            src={src}
+            alt={`${title} ${i + 1}`}
+            class="w-full h-full object-cover block"
+            loading="lazy"
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <script src="/js/mini-carrusel.js" defer></script>
+</section>

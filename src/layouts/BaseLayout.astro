@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+const { title = "Porto Blanco Córdoba" } = Astro.props;
+const logoSrc = "/images/logoPorto.png";
+
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+
+<body class="bg-neutral-950 text-white antialiased min-h-screen selection:bg-white/20">
+    <slot />
+  </body>
+  <script src="/js/mini-carrusel.js" defer></script>
+  <script src="/js/navbar-search.js" defer></script>
+  <script src="/js/slogan-slider.js" defer></script>
+
+</html>
